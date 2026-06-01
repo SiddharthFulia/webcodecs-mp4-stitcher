@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>basic — webcodecs-mp4-stitcher</title>
+  </head>
+  <body>
+    <h1>Basic stitch (no audio)</h1>
+    <input type="file" id="files" accept="video/mp4" multiple />
+    <button id="go">Stitch</button>
+    <video id="out" controls style="width: 640px; display: block; margin-top: 12px"></video>
+
+    <script type="module">
+      import { stitch } from '../dist/index.js';
+
+      const filesInput = document.getElementById('files');
+      const go = document.getElementById('go');
+      const out = document.getElementById('out');
+
+      go.addEventListener('click', async () => {
+        const clips = Array.from(filesInput.files ?? []);
+        if (!clips.length) return;
+        const blob = await stitch(clips, { width: 1280, height: 720, fps: 30 });
+        out.src = URL.createObjectURL(blob);
+      });
+    </script>
+  </body>
+</html>

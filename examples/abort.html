@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>abort — webcodecs-mp4-stitcher</title>
+  </head>
+  <body>
+    <h1>Stitch with AbortSignal</h1>
+    <input type="file" id="files" accept="video/mp4" multiple />
+    <button id="go">Stitch</button>
+    <button id="cancel">Cancel</button>
+    <pre id="log" style="background: #111; color: #0f0; padding: 8px"></pre>
+
+    <script type="module">
+      import { stitch } from '../dist/index.js';
+
+      const log = (msg) => {
+        document.getElementById('log').textContent += msg + '\n';
+      };
+
+      let controller = null;
+
+      document.getElementById('go').addEventListener('click', async () => {
+        const clips = Array.from(document.getElementById('files').files ?? []);
+        if (!clips.length) return;
+        controller = new AbortController();
+        log('start');
+        try {
+          const blob = await stitch(clips, {
+            signal: controller.signal,
+            onProgress: (p) => log(`progress ${(p * 100).toFixed(0)}%`),
+          });
+          log(`done: ${blob.size} bytes`);
+        } catch (e) {
+          log(`failed: ${e.message}`);
+        }
+      });
+
+      document.getElementById('cancel').addEventListener('click', () => {
+        controller?.abort(new Error('cancelled by user'));
+      });
+    </script>
+  </body>
+</html>

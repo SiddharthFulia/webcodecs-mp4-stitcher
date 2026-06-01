@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>with-audio — webcodecs-mp4-stitcher</title>
+  </head>
+  <body>
+    <h1>Stitch + overlay audio</h1>
+    <label>Video clips: <input type="file" id="videos" accept="video/mp4" multiple /></label><br />
+    <label>Audio track: <input type="file" id="audio" accept="audio/*,video/mp4" /></label><br />
+    <button id="go">Stitch with audio</button>
+    <video id="out" controls style="width: 640px; display: block; margin-top: 12px"></video>
+
+    <script type="module">
+      import { stitch } from '../dist/index.js';
+
+      document.getElementById('go').addEventListener('click', async () => {
+        const videos = Array.from(document.getElementById('videos').files ?? []);
+        const audio = document.getElementById('audio').files?.[0] ?? null;
+        if (!videos.length) return;
+        const blob = await stitch(videos, {
+          width: 1280,
+          height: 720,
+          fps: 30,
+          audio,
+          audioBitrate: 192_000,
+          onProgress: (p) => console.log(`progress: ${(p * 100).toFixed(1)}%`),
+        });
+        document.getElementById('out').src = URL.createObjectURL(blob);
+      });
+    </script>
+  </body>
+</html>
