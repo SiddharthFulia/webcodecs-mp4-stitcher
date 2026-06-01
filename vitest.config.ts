@@ -1,0 +1,11 @@
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    environment: 'jsdom',
+    include: ['tests/**/*.test.ts'],
+    exclude: ['tests/**/*.spec.ts', 'node_modules', 'dist'],
+    globals: false,
+    reporters: 'default',
+  },
+});

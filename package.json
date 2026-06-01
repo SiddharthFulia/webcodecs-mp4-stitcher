@@ -1,0 +1,76 @@
+{
+  "name": "webcodecs-mp4-stitcher",
+  "version": "0.1.0",
+  "description": "Stitch multiple MP4 clips into one — 100% in the browser using WebCodecs. No server, no ffmpeg.wasm.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --config vite.lib.config.ts",
+    "build:demo": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "webcodecs",
+    "mp4",
+    "video",
+    "stitch",
+    "concat",
+    "browser",
+    "client-side",
+    "mp4-muxer",
+    "mp4box",
+    "no-upload"
+  ],
+  "author": "Siddharth Fulia <eng@getpassionfruit.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SiddharthFulia/webcodecs-mp4-stitcher.git"
+  },
+  "homepage": "https://github.com/SiddharthFulia/webcodecs-mp4-stitcher#readme",
+  "bugs": {
+    "url": "https://github.com/SiddharthFulia/webcodecs-mp4-stitcher/issues"
+  },
+  "dependencies": {
+    "mp4-muxer": "^4.0.0",
+    "mp4box": "^0.5.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0",
+    "@types/node": "^20.12.0",
+    "@vitest/web-worker": "^1.6.0",
+    "jsdom": "^24.0.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0",
+    "vite-plugin-dts": "^3.9.0",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "browserslist": [
+    "Chrome >= 94",
+    "Edge >= 94",
+    "Firefox >= 130",
+    "Safari >= 16.4"
+  ]
+}
