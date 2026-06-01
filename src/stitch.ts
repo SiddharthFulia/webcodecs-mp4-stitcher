@@ -53,7 +53,7 @@ export async function stitch(
   const normalized = clips.map(normalizeClip);
 
   const firstInfo = await demuxClip(normalized[0].source, { metadataOnly: true });
-  const opts = resolveOptions(options, firstInfo.width, firstInfo.height);
+  const opts = resolveOptions(options, firstInfo.info.width, firstInfo.info.height);
 
   const abort = linkAbort(opts.signal);
 
@@ -71,7 +71,7 @@ export async function stitch(
   let totalFramesProcessed = 0;
   const totalFramesExpected = Math.max(
     1,
-    Math.round(normalized.length * (firstInfo.durationSec || 1) * opts.fps),
+    Math.round(normalized.length * (firstInfo.info.durationSec || 1) * opts.fps),
   );
 
   const videoEncoder = createVideoEncoder({
@@ -143,5 +143,9 @@ export async function stitch(
   opts.onProgress(1);
 
   const buf = muxer.finalize();
-  return new Blob([buf], { type: 'video/mp4' });
+  // Copy into a fresh ArrayBuffer so the result is assignable to BlobPart
+  // (mp4-muxer's Uint8Array may be backed by SharedArrayBuffer/ArrayBufferLike).
+  const ab = new ArrayBuffer(buf.byteLength);
+  new Uint8Array(ab).set(buf);
+  return new Blob([ab], { type: 'video/mp4' });
 }
